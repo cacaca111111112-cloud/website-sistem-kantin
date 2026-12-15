@@ -736,14 +736,9 @@
 
             <p style="font-size: 12px; color: var(--text-muted);">Scan kode QR menggunakan GoPay, OVO, DANA, ShopeePay, atau Mobile Banking</p>
             
-            <!-- Gambar QRIS asli dari ImgBB -->
-            <div class="qris-frame" style="padding: 8px; max-width: 100%;">
-                <img
-                    id="qris-image"
-                    src="https://i.ibb.co/cmVNCT5/qr-ID1025468188038-09-11-26-1794181870-1794181870130.jpg"
-                    alt="QRIS pembayaran kantin"
-                    style="display: block; width: 260px; max-width: 100%; height: auto;"
-                >
+            <!-- Canvas QR Code Dinamis -->
+            <div class="qris-frame">
+                <canvas id="qris-canvas" width="180" height="180"></canvas>
             </div>
 
             <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
@@ -1064,6 +1059,7 @@
     function bukaModalQris(order) {
         document.getElementById('qris-nominal').textContent = formatRupiah(order.total_harga);
         document.getElementById('qris-ref').textContent = `Ref: #QRIS-${order.id_transaksi}`;
+        gambarKodeQris(order.id_transaksi + '-' + order.total_harga);
         document.getElementById('modal-qris').classList.remove('hidden');
 
         // Mulai timer 5 menit (300 detik)
@@ -1087,7 +1083,59 @@
         document.getElementById('qris-countdown').textContent = `${m}:${s}`;
     }
 
-    // QRIS menggunakan gambar asli yang ditampilkan pada modal pembayaran.
+    // Menggambar pola QR Code realistis di Canvas (berjalan 100% offline)
+    function gambarKodeQris(seedStr) {
+        const canvas = document.getElementById('qris-canvas');
+        const ctx = canvas.getContext('2d');
+        const size = 25; // grid 25x25 modul
+        const cell = canvas.width / size;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#111827';
+
+        // Fungsi kotak finder di 3 sudut QR
+        function drawFinder(r, c) {
+            ctx.fillRect(c * cell, r * cell, 7 * cell, 7 * cell);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect((c + 1) * cell, (r + 1) * cell, 5 * cell, 5 * cell);
+            ctx.fillStyle = '#111827';
+            ctx.fillRect((c + 2) * cell, (r + 2) * cell, 3 * cell, 3 * cell);
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        // Hash sederhana dari ID transaksi untuk variasi titik QR
+        let hash = 0;
+        for (let i = 0; i < seedStr.length; i++) {
+            hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+            hash |= 0;
+        }
+
+        for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+                // Lewati area finder
+                if ((r < 8 && c < 8) || (r < 8 && c >= size - 8) || (r >= size - 8 && c < 8)) continue;
+                // Lewati tengah untuk logo kecil QRIS
+                if (r >= 10 && r <= 14 && c >= 10 && c <= 14) continue;
+
+                const val = Math.abs(Math.sin(hash + r * 31 + c * 17));
+                if (val > 0.48) {
+                    ctx.fillRect(c * cell, r * cell, cell - 0.5, cell - 0.5);
+                }
+            }
+        }
+
+        // Badge mini di tengah QR
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(10 * cell, 10.5 * cell, 5 * cell, 4 * cell);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('QRIS', canvas.width / 2, canvas.height / 2 + 3);
+    }
 
     function konfirmasiBayarQris() {
         if (!pendingQrisOrder) return;
