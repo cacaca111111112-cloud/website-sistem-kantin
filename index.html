@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Informasi Kantin</title>
+    <title>Sistem Informasi Kantin - QRIS Edition</title>
     <style>
         :root {
             --primary: #4f46e5;
@@ -52,6 +52,7 @@
         .btn-primary { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; }
         .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
         .btn-success { background: var(--success); color: white; }
+        .btn-success:hover { background: #059669; }
         .btn-warning { background: var(--warning); color: white; }
         .btn-danger { background: var(--danger); color: white; }
         .btn-outline { background: white; border: 1px solid #d1d5db; color: var(--text-dark); }
@@ -68,7 +69,7 @@
         }
         input:focus, select:focus { border-color: var(--primary); }
 
-        /* --- AUTH VIEW (LOGIN & REGISTER) --- */
+        /* --- AUTH VIEW --- */
         .auth-wrapper {
             min-height: 100vh;
             display: flex;
@@ -86,10 +87,7 @@
             box-shadow: 0 10px 25px rgba(79, 70, 229, 0.12);
             text-align: center;
         }
-        .auth-logo {
-            font-size: 48px;
-            margin-bottom: 10px;
-        }
+        .auth-logo { font-size: 48px; margin-bottom: 10px; }
         .auth-card h2 { color: var(--primary-dark); margin-bottom: 6px; }
         .auth-card p { color: var(--text-muted); font-size: 13px; margin-bottom: 20px; }
         .form-group { text-align: left; margin-bottom: 14px; }
@@ -106,7 +104,7 @@
             border: 1px dashed #cbd5e1;
         }
 
-        /* --- MAIN APP LAYOUT --- */
+        /* --- NAVBAR & LAYOUT --- */
         .navbar {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
@@ -175,7 +173,6 @@
             border-radius: 12px;
         }
 
-        /* CONTENT AREA */
         .main-content { flex: 1; min-width: 0; }
 
         /* BANNER & FILTER */
@@ -241,7 +238,7 @@
         .product-price { color: var(--primary); font-weight: 700; font-size: 15px; margin-bottom: 4px; }
         .product-meta { font-size: 12px; color: var(--text-muted); margin-bottom: 12px; }
 
-        /* TABLES & CARDS */
+        /* CARDS & TABLES */
         .card {
             background: var(--white);
             border-radius: var(--radius);
@@ -270,6 +267,89 @@
         .status-Menunggu { background: #fef3c7; color: #b45309; }
         .status-Diproses { background: #dbeafe; color: #1d4ed8; }
         .status-Selesai { background: #d1fae5; color: #047857; }
+
+        /* PAYMENT METHOD CARDS */
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 8px;
+        }
+        .pay-option {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .pay-option:hover { border-color: #a5b4fc; }
+        .pay-option.selected {
+            border-color: var(--primary);
+            background: #eef2ff;
+            color: var(--primary);
+        }
+
+        /* QRIS MODAL STYLING */
+        .qris-card {
+            background: white;
+            border-radius: 20px;
+            max-width: 380px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            text-align: center;
+            animation: popIn 0.25s ease-out;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .qris-header {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: white;
+            padding: 16px;
+        }
+        .qris-logo-badge {
+            background: white;
+            color: #dc2626;
+            font-weight: 900;
+            letter-spacing: 2px;
+            padding: 4px 14px;
+            border-radius: 6px;
+            display: inline-block;
+            font-size: 16px;
+            margin-bottom: 6px;
+        }
+        .qris-body { padding: 20px; }
+        .qris-frame {
+            border: 2px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 14px;
+            display: inline-block;
+            background: #ffffff;
+            margin: 12px 0;
+            position: relative;
+        }
+        .qris-amount-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+        .qris-timer {
+            font-size: 13px;
+            color: #dc2626;
+            font-weight: 700;
+            background: #fee2e2;
+            padding: 5px 12px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
 
         /* DASHBOARD STATS */
         .stats-grid {
@@ -300,7 +380,6 @@
         .stat-info h4 { font-size: 13px; color: var(--text-muted); }
         .stat-info p { font-size: 20px; font-weight: 700; color: var(--text-dark); }
 
-        /* CHART MOCKUP */
         .chart-bars {
             display: flex;
             align-items: flex-end;
@@ -314,14 +393,13 @@
             width: 100%;
             background: linear-gradient(180deg, var(--primary), var(--secondary));
             border-radius: 6px 6px 0 0;
-            transition: 0.4s;
         }
 
         /* MODAL */
         .modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(0,0,0,0.5);
+            background: rgba(0,0,0,0.6);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -340,6 +418,7 @@
             .app-container { flex-direction: column; }
             .sidebar { width: 100%; display: flex; overflow-x: auto; gap: 8px; padding: 10px; }
             .menu-item { margin-bottom: 0; white-space: nowrap; }
+            .payment-options { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -347,7 +426,6 @@
 
 <!-- ==================== 1. HALAMAN LOGIN & REGISTRASI ==================== -->
 <div id="auth-section" class="auth-wrapper">
-    <!-- FORM LOGIN -->
     <div id="login-card" class="auth-card">
         <div class="auth-logo">🏪</div>
         <h2>Sistem Informasi Kantin</h2>
@@ -373,7 +451,6 @@
         </div>
     </div>
 
-    <!-- FORM REGISTRASI -->
     <div id="register-card" class="auth-card hidden">
         <div class="auth-logo">📝</div>
         <h2>Registrasi Akun</h2>
@@ -408,7 +485,6 @@
 
 <!-- ==================== 2. APLIKASI UTAMA ==================== -->
 <div id="app-section" class="hidden">
-    <!-- NAVBAR -->
     <nav class="navbar">
         <h1>🍔 Sistem Informasi Kantin</h1>
         <div class="nav-right">
@@ -439,15 +515,13 @@
             <div class="menu-item" onclick="switchTab('penjual-laporan', this)">📈 Laporan</div>
         </aside>
 
-        <!-- KONTEN UTAMA -->
         <main class="main-content">
-
             <!-- === TAB PEMBELI: BERANDA === -->
             <div id="tab-pembeli-beranda" class="tab-view hidden">
                 <div class="welcome-banner">
                     <div>
                         <h2>Selamat Datang di Kantin!</h2>
-                        <p>Nikmati berbagai makanan dan minuman lezat tanpa antre lama.</p>
+                        <p>Pesan cepat dan bayar praktis menggunakan QRIS atau Tunai.</p>
                     </div>
                 </div>
 
@@ -482,14 +556,15 @@
                     </table>
 
                     <div id="checkout-box" style="margin-top: 20px; border-top: 2px solid #f3f4f6; padding-top: 16px;">
-                        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
-                            <div style="flex: 1; min-width: 240px;">
-                                <label style="font-weight: 600; display: block; margin-bottom: 8px;">Metode Pembayaran:</label>
-                                <select id="checkout-metode">
-                                    <option value="Tunai">💵 Tunai (Bayar di Kantin)</option>
-                                    <option value="QRIS">📱 QRIS</option>
-                                    <option value="Transfer">🏦 Transfer Bank</option>
-                                </select>
+                        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px; align-items: flex-end;">
+                            <div style="flex: 1; min-width: 260px;">
+                                <label style="font-weight: 600; display: block; margin-bottom: 6px;">Pilih Metode Pembayaran:</label>
+                                <div class="payment-options">
+                                    <div class="pay-option selected" onclick="pilihMetode('QRIS', this)">📱 QRIS Instan</div>
+                                    <div class="pay-option" onclick="pilihMetode('Tunai', this)">💵 Tunai</div>
+                                    <div class="pay-option" onclick="pilihMetode('Transfer', this)">🏦 Transfer</div>
+                                </div>
+                                <input type="hidden" id="checkout-metode" value="QRIS">
                             </div>
                             <div style="text-align: right;">
                                 <p style="color: var(--text-muted);">Total Produk: <strong id="checkout-total-item">0</strong></p>
@@ -501,7 +576,7 @@
                 </div>
             </div>
 
-            <!-- === TAB PEMBELI: RIWAYAT PEMBELIAN === -->
+            <!-- === TAB PEMBELI: RIWAYAT === -->
             <div id="tab-pembeli-riwayat" class="tab-view hidden">
                 <div class="card">
                     <div class="card-header">
@@ -640,8 +715,37 @@
                     </table>
                 </div>
             </div>
-
         </main>
+    </div>
+</div>
+
+<!-- ==================== MODAL PEMBAYARAN QRIS ==================== -->
+<div id="modal-qris" class="modal-overlay hidden">
+    <div class="qris-card">
+        <div class="qris-header">
+            <div class="qris-logo-badge">QRIS</div>
+            <div style="font-size: 13px; opacity: 0.9;">Kantin Sekolah Digital • NMID: ID10202600123</div>
+        </div>
+        <div class="qris-body">
+            <div class="qris-timer">⏳ Selesaikan dalam <span id="qris-countdown">05:00</span></div>
+            <div class="qris-amount-box">
+                <div style="font-size: 12px; color: var(--text-muted);">Total Pembayaran</div>
+                <div id="qris-nominal" style="font-size: 24px; font-weight: 800; color: var(--primary);">Rp0</div>
+                <div id="qris-ref" style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">Ref: #TRX-000</div>
+            </div>
+
+            <p style="font-size: 12px; color: var(--text-muted);">Scan kode QR menggunakan GoPay, OVO, DANA, ShopeePay, atau Mobile Banking</p>
+            
+            <!-- Canvas QR Code Dinamis -->
+            <div class="qris-frame">
+                <canvas id="qris-canvas" width="180" height="180"></canvas>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+                <button class="btn btn-success" style="width: 100%;" onclick="konfirmasiBayarQris()">✅ Saya Sudah Bayar</button>
+                <button class="btn btn-outline btn-sm" style="width: 100%;" onclick="batalQris()">Batalkan Pembayaran</button>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -684,21 +788,21 @@
 </div>
 
 <script>
-    // ==================== INISIALISASI DATA (DATABASE LOCALSTORAGE) ====================
+    // ==================== DATA AWAL ====================
     const defaultUsers = [
         { id_user: 1, nama: 'Andi (Pembeli)', username: 'pembeli', password: '123', role: 'Pembeli' },
         { id_user: 2, nama: 'Bu Siti (Penjual)', username: 'penjual', password: '123', role: 'Penjual' }
     ];
 
     const defaultProduk = [
-        { id_produk: 1, nama_produk: 'Nasi Goreng', harga: 15000, stok: 20, kategori: 'Makanan', ikon: '🍛', deskripsi: 'Nasi goreng spesial telur dan ayam.' },
-        { id_produk: 2, nama_produk: 'Mie Ayam', harga: 12000, stok: 15, kategori: 'Makanan', ikon: '🍜', deskripsi: 'Mie ayam gurih dengan pangsit.' },
-        { id_produk: 3, nama_produk: 'Es Teh Manis', harga: 5000, stok: 30, kategori: 'Minuman', ikon: '🍹', deskripsi: 'Teh manis dingin menyegarkan.' },
-        { id_produk: 4, nama_produk: 'Keripik Kentang', harga: 3000, stok: 25, kategori: 'Camilan', ikon: '🍟', deskripsi: 'Keripik renyah gurih.' }
+        { id_produk: 1, nama_produk: 'Nasi Goreng', harga: 15000, stok: 20, kategori: 'Makanan', ikon: '🍛' },
+        { id_produk: 2, nama_produk: 'Mie Ayam', harga: 12000, stok: 15, kategori: 'Makanan', ikon: '🍜' },
+        { id_produk: 3, nama_produk: 'Es Teh Manis', harga: 5000, stok: 30, kategori: 'Minuman', ikon: '🍹' },
+        { id_produk: 4, nama_produk: 'Keripik Kentang', harga: 3000, stok: 25, kategori: 'Camilan', ikon: '🍟' }
     ];
 
     const defaultTransaksi = [
-        { id_transaksi: 101, id_user: 1, nama_pembeli: 'Andi (Pembeli)', tanggal: '15/12/2026 08:15', produk_str: 'Nasi Goreng (x2), Es Teh Manis (x1)', total_produk: 3, total_harga: 35000, metode: 'Tunai', status: 'Selesai' }
+        { id_transaksi: 101, id_user: 1, nama_pembeli: 'Andi (Pembeli)', tanggal: '15/12/2026 08:15', produk_str: 'Nasi Goreng (x2), Es Teh Manis (x1)', total_produk: 3, total_harga: 35000, metode: 'QRIS (Lunas)', status: 'Selesai' }
     ];
 
     let users = JSON.parse(localStorage.getItem('kantin_users')) || defaultUsers;
@@ -707,6 +811,8 @@
     let keranjang = [];
     let currentUser = null;
     let selectedKategori = 'Semua';
+    let qrisTimerInterval = null;
+    let pendingQrisOrder = null;
 
     function saveData() {
         localStorage.setItem('kantin_users', JSON.stringify(users));
@@ -718,7 +824,7 @@
         return 'Rp' + angka.toLocaleString('id-ID');
     }
 
-    // ==================== AUTH (LOGIN & REGISTER) ====================
+    // ==================== AUTH ====================
     function toggleAuth(mode) {
         document.getElementById('login-card').classList.toggle('hidden', mode !== 'login');
         document.getElementById('register-card').classList.toggle('hidden', mode !== 'register');
@@ -751,8 +857,7 @@
             return;
         }
 
-        const newUser = { id_user: Date.now(), nama, username, password, role };
-        users.push(newUser);
+        users.push({ id_user: Date.now(), nama, username, password, role });
         saveData();
         alert('Registrasi berhasil! Silakan login.');
         toggleAuth('login');
@@ -789,7 +894,6 @@
             el.classList.add('active');
         }
 
-        // Refresh tampilan sesuai tab
         if (tabId === 'pembeli-beranda') renderProdukPembeli();
         if (tabId === 'pembeli-keranjang') renderKeranjang();
         if (tabId === 'pembeli-riwayat') renderRiwayatPembeli();
@@ -859,6 +963,12 @@
         document.getElementById('cart-badge').textContent = total;
     }
 
+    function pilihMetode(metode, el) {
+        document.getElementById('checkout-metode').value = metode;
+        document.querySelectorAll('.pay-option').forEach(opt => opt.classList.remove('selected'));
+        el.classList.add('selected');
+    }
+
     function renderKeranjang() {
         const tbody = document.getElementById('tbody-keranjang');
         tbody.innerHTML = '';
@@ -912,6 +1022,7 @@
         renderKeranjang();
     }
 
+    // ==================== PROSES CHECKOUT & QRIS GENERATOR ====================
     function prosesCheckout() {
         if (keranjang.length === 0) {
             alert('Keranjang masih kosong!');
@@ -921,16 +1032,11 @@
         const totalProduk = keranjang.reduce((sum, i) => sum + i.jumlah, 0);
         const totalHarga = keranjang.reduce((sum, i) => sum + (i.harga * i.jumlah), 0);
         const produkStr = keranjang.map(i => `${i.nama_produk} (x${i.jumlah})`).join(', ');
-
-        // Kurangi stok
-        keranjang.forEach(item => {
-            const p = produkList.find(prod => prod.id_produk === item.id_produk);
-            if (p) p.stok -= item.jumlah;
-        });
-
         const now = new Date().toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'short' });
-        transaksiList.unshift({
-            id_transaksi: Date.now(),
+        const trxId = Math.floor(100000 + Math.random() * 900000);
+
+        const orderData = {
+            id_transaksi: trxId,
             id_user: currentUser.id_user,
             nama_pembeli: currentUser.nama,
             tanggal: now,
@@ -939,12 +1045,125 @@
             total_harga: totalHarga,
             metode: metode,
             status: 'Menunggu'
+        };
+
+        if (metode === 'QRIS') {
+            // Tampilkan Modal QRIS sebelum menyimpan transaksi
+            pendingQrisOrder = orderData;
+            bukaModalQris(orderData);
+        } else {
+            selesaikanPesanan(orderData);
+        }
+    }
+
+    function bukaModalQris(order) {
+        document.getElementById('qris-nominal').textContent = formatRupiah(order.total_harga);
+        document.getElementById('qris-ref').textContent = `Ref: #QRIS-${order.id_transaksi}`;
+        gambarKodeQris(order.id_transaksi + '-' + order.total_harga);
+        document.getElementById('modal-qris').classList.remove('hidden');
+
+        // Mulai timer 5 menit (300 detik)
+        let sisaDetik = 300;
+        clearInterval(qrisTimerInterval);
+        updateTeksTimer(sisaDetik);
+        qrisTimerInterval = setInterval(() => {
+            sisaDetik--;
+            updateTeksTimer(sisaDetik);
+            if (sisaDetik <= 0) {
+                clearInterval(qrisTimerInterval);
+                alert('Waktu pembayaran QRIS habis!');
+                batalQris();
+            }
+        }, 1000);
+    }
+
+    function updateTeksTimer(detik) {
+        const m = String(Math.floor(detik / 60)).padStart(2, '0');
+        const s = String(detik % 60).padStart(2, '0');
+        document.getElementById('qris-countdown').textContent = `${m}:${s}`;
+    }
+
+    // Menggambar pola QR Code realistis di Canvas (berjalan 100% offline)
+    function gambarKodeQris(seedStr) {
+        const canvas = document.getElementById('qris-canvas');
+        const ctx = canvas.getContext('2d');
+        const size = 25; // grid 25x25 modul
+        const cell = canvas.width / size;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#111827';
+
+        // Fungsi kotak finder di 3 sudut QR
+        function drawFinder(r, c) {
+            ctx.fillRect(c * cell, r * cell, 7 * cell, 7 * cell);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect((c + 1) * cell, (r + 1) * cell, 5 * cell, 5 * cell);
+            ctx.fillStyle = '#111827';
+            ctx.fillRect((c + 2) * cell, (r + 2) * cell, 3 * cell, 3 * cell);
+        }
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        // Hash sederhana dari ID transaksi untuk variasi titik QR
+        let hash = 0;
+        for (let i = 0; i < seedStr.length; i++) {
+            hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+            hash |= 0;
+        }
+
+        for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+                // Lewati area finder
+                if ((r < 8 && c < 8) || (r < 8 && c >= size - 8) || (r >= size - 8 && c < 8)) continue;
+                // Lewati tengah untuk logo kecil QRIS
+                if (r >= 10 && r <= 14 && c >= 10 && c <= 14) continue;
+
+                const val = Math.abs(Math.sin(hash + r * 31 + c * 17));
+                if (val > 0.48) {
+                    ctx.fillRect(c * cell, r * cell, cell - 0.5, cell - 0.5);
+                }
+            }
+        }
+
+        // Badge mini di tengah QR
+        ctx.fillStyle = '#dc2626';
+        ctx.fillRect(10 * cell, 10.5 * cell, 5 * cell, 4 * cell);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('QRIS', canvas.width / 2, canvas.height / 2 + 3);
+    }
+
+    function konfirmasiBayarQris() {
+        if (!pendingQrisOrder) return;
+        clearInterval(qrisTimerInterval);
+        pendingQrisOrder.metode = 'QRIS (Lunas)';
+        document.getElementById('modal-qris').classList.add('hidden');
+        selesaikanPesanan(pendingQrisOrder);
+        pendingQrisOrder = null;
+    }
+
+    function batalQris() {
+        clearInterval(qrisTimerInterval);
+        pendingQrisOrder = null;
+        document.getElementById('modal-qris').classList.add('hidden');
+    }
+
+    function selesaikanPesanan(orderData) {
+        // Kurangi stok produk
+        keranjang.forEach(item => {
+            const p = produkList.find(prod => prod.id_produk === item.id_produk);
+            if (p) p.stok -= item.jumlah;
         });
 
+        transaksiList.unshift(orderData);
         keranjang = [];
         saveData();
         updateCartBadge();
-        alert('Pesanan berhasil dibuat! Silakan tunggu konfirmasi penjual.');
+        alert('Pembayaran diterima & pesanan berhasil dibuat!');
         switchTab('pembeli-riwayat', document.querySelectorAll('#sidebar-pembeli .menu-item')[2]);
     }
 
@@ -973,7 +1192,7 @@
         });
     }
 
-    // ==================== FITUR PENJUAL / PETUGAS ====================
+    // ==================== FITUR PENJUAL ====================
     function renderDashboardPenjual() {
         const selesai = transaksiList.filter(t => t.status === 'Selesai');
         const menunggu = transaksiList.filter(t => t.status !== 'Selesai');
